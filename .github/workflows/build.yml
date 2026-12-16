@@ -1,8 +1,9 @@
 name: Build LunarMobile APK
 
-on:
+'on':
 push:
-branches: [main]
+branches:
+- main
 workflow_dispatch:
 
 jobs:
@@ -27,10 +28,10 @@ steps:
   - name: Setup Android SDK
     uses: android-actions/setup-android@v3
 
-  - name: Install SDK
+  - name: Install Android SDK components
     run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-  - name: Build APK
+  - name: Build Debug APK
     run: gradle --no-daemon --max-workers=2 assembleDebug
 
   - name: Upload APK
