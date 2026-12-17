@@ -1,5 +1,5 @@
 
-name: LunarMobile Buildن
+name: LunarMobile Build
 
 'on': [push, workflow_dispatch]
 
