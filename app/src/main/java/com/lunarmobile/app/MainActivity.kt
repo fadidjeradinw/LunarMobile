@@ -1,4 +1,3 @@
-
 package com.lunarmobile.app
 
 import android.app.Activity
@@ -468,7 +467,7 @@ class MainActivity : Activity() {
             setHintTextColor(muted)
             setTextColor(white)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             setPadding(16, 14, 16, 14)
             background = rounded(panel)
             setText(searchQuery)
@@ -663,7 +662,4 @@ class MainActivity : Activity() {
                         marginEnd = 5
                     }
                 )
-                }
-        }
-    }
-}
+   
