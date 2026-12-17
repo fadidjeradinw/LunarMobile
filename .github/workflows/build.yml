@@ -32,23 +32,31 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Clean AndroidManifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("app/src/main/AndroidManifest.xml")
+          content = path.read_text(encoding="utf-8-sig")
+          content = content.lstrip()
+
+          path.write_text(content, encoding="utf-8")
+          print("Removed leading whitespace and BOM from AndroidManifest.")
+          PY
+
       - name: Validate AndroidManifest XML
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
 
           path = "app/src/main/AndroidManifest.xml"
-
-          try:
-              ET.parse(path)
-              print("AndroidManifest XML syntax is valid.")
-          except ET.ParseError as e:
-              print(f"XML ERROR: {e}")
-              raise
+          ET.parse(path)
+          print("AndroidManifest XML is valid.")
           PY
 
-      - name: Build APK with diagnostics
-        run: gradle assembleDebug --stacktrace --info
+      - name: Build APK
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
